@@ -24,7 +24,7 @@ import java.util.LinkedList;
  *   data/armor.csv
  *   data/accessories.csv
  */
-public class ItemDataManager {
+public class ItemDataManager implements DataPersistence<Item> {
     private static final String WEAPONS_CSV      = "data/items/weapons.csv";
     private static final String ARMOR_CSV        = "data/items/armor.csv";
     private static final String ACCESSORIES_CSV  = "data/items/accessories.csv";
@@ -37,10 +37,34 @@ public class ItemDataManager {
     private final LinkedList<Consumable>  consumables  = new LinkedList<>();
 
     public ItemDataManager() {
+        load();
+    }
+
+    @Override
+    public void load() {
+        weapons.clear();
+        armors.clear();
+        accessories.clear();
+        consumables.clear();
         loadWeapons();
         loadArmors();
         loadAccessories();
         loadConsumables(); // load consumable catalog on startup
+    }
+
+    @Override
+    public void save() {
+        saveAllItems();
+    }
+
+    @Override
+    public LinkedList<Item> getAll() {
+        LinkedList<Item> all = new LinkedList<>();
+        all.addAll(weapons);
+        all.addAll(armors);
+        all.addAll(accessories);
+        all.addAll(consumables);
+        return all;
     }
 
     // -------------------------------------------------------------------------

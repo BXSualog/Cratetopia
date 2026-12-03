@@ -16,7 +16,7 @@ import java.util.LinkedList;
  * Manages player accounts and persists progress (currencies, heroes, items, equipment).
  * Adheres strictly to DSA constraints using LinkedList collections.
  */
-public class PlayerDataManager {
+public class PlayerDataManager implements DataPersistence<PlayerAcc> {
     private static final String CSV_FILE_PATH        = "data/player/players.csv";
     private static final String INVENTORY_CSV_PATH   = "data/player/player_inventory.csv";
     private static final String HEROES_CSV_PATH      = "data/player/player_heroes.csv";
@@ -54,6 +54,21 @@ public class PlayerDataManager {
 
     public AchievementManager getAchievementManager() {
         return achievementManager;
+    }
+
+    @Override
+    public void load() {
+        loadAllData();
+    }
+
+    @Override
+    public void save() {
+        saveAllPlayersToCsv();
+    }
+
+    @Override
+    public LinkedList<PlayerAcc> getAll() {
+        return getPlayerList();
     }
 
     public LinkedList<PlayerAcc> getPlayerList() {

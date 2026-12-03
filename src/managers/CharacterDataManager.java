@@ -28,7 +28,7 @@ import java.util.TreeMap;
  * LinkedList<Hero> allHeroes:
  *   Flat list of every hero across all classes for linear search and iteration.
  */
-public class CharacterDataManager {
+public class CharacterDataManager implements DataPersistence<Hero> {
 
     // File paths for each class-specific CSV
     private static final String WARRIORS_CSV  = "data/classes/warriors.csv";
@@ -63,6 +63,21 @@ public class CharacterDataManager {
     /**
      * Loads all seven character class CSV files in one go.
      */
+    @Override
+    public void load() {
+        loadAllClasses();
+    }
+
+    @Override
+    public void save() {
+        saveAllHeroesToCsv();
+    }
+
+    @Override
+    public LinkedList<Hero> getAll() {
+        return getAllHeroes();
+    }
+
     public void loadAllClasses() {
         for (CharacterClass cc : CharacterClass.values()) {
             heroesByClass.get(cc).clear();
