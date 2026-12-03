@@ -44,7 +44,7 @@ public class PlayerStats {
     private boolean gotIridescentWeapon;
 
     // Consumed unique potion IDs (joined by ';' in CSV if needed or tracked in memory)
-    private java.util.HashSet<String> consumedPotionIds = new java.util.HashSet<>();
+    private java.util.LinkedList<String> consumedPotionIds = new java.util.LinkedList<>();
 
     /**
      * Default constructor with zeroed counters.
@@ -105,9 +105,7 @@ public class PlayerStats {
         this.gotIridescentWeapon = gotIridescentWeapon;
         if (consumedPotionsStr != null && !consumedPotionsStr.trim().isEmpty()) {
             for (String pid : consumedPotionsStr.split(";")) {
-                if (!pid.trim().isEmpty()) {
-                    this.consumedPotionIds.add(pid.trim().toUpperCase());
-                }
+                addUniquePotionId(pid);
             }
         }
     }
@@ -168,8 +166,15 @@ public class PlayerStats {
 
     public void recordPotionConsumed(String potionId) {
         this.potionsConsumed++;
+        addUniquePotionId(potionId);
+    }
+
+    private void addUniquePotionId(String potionId) {
         if (potionId != null && !potionId.trim().isEmpty()) {
-            this.consumedPotionIds.add(potionId.trim().toUpperCase());
+            String normalized = potionId.trim().toUpperCase();
+            if (!this.consumedPotionIds.contains(normalized)) {
+                this.consumedPotionIds.add(normalized);
+            }
         }
     }
 
@@ -256,7 +261,7 @@ public class PlayerStats {
     public boolean isGotIridescentWeapon() { return gotIridescentWeapon; }
     public void setGotIridescentWeapon(boolean b) { this.gotIridescentWeapon = b; }
 
-    public java.util.HashSet<String> getConsumedPotionIds() { return consumedPotionIds; }
+    public java.util.LinkedList<String> getConsumedPotionIds() { return consumedPotionIds; }
     public String getConsumedPotionIdsSerialized() {
         return String.join(";", consumedPotionIds);
     }

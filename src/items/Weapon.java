@@ -93,7 +93,9 @@ public class Weapon extends Item implements Equipable {
 
     @Override
     public String getSummary() {
-        return String.format("  ATK: %-4d | CRIT: %d%% | Classes: %-16s | %s",
-                attack, critChance, getEquippableClassesDisplay(), getDescription());
+        return "  ATK: " + attack
+                + " | CRIT: " + critChance + "%"
+                + " | Classes: " + getEquippableClassesDisplay()
+                + " | " + getDescription();
     }
 }

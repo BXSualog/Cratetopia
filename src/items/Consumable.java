@@ -76,6 +76,11 @@ public class Consumable extends Item implements Usable {
     }
 
     @Override
+    public boolean isConsumable() {
+        return true;
+    }
+
+    @Override
     public String getSummary() {
         return "[Consumable | " + category + "] " + getName()
                 + " -- " + getDescription();

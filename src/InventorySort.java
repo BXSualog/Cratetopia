@@ -1,6 +1,5 @@
 import items.Accessory;
 import items.Armor;
-import items.Consumable;
 import items.Item;
 import items.Weapon;
 
@@ -18,35 +17,50 @@ import java.util.LinkedList;
 public enum InventorySort {
     RECENT("Recent (Default)", null, "Acquisition Order", "None"),
     TYPE("Item Type (Weapon -> Armor -> Accessory -> Consumable)",
-            (a, b) -> {
-                int cmp = Integer.compare(typeRank(a), typeRank(b)); // Level 1: Item Type rank
-                if (cmp != 0) return cmp;
-                int rCmp = Integer.compare(rarityRank(b.getRarity()), rarityRank(a.getRarity())); // Level 2: Rarity descending
-                return (rCmp != 0) ? rCmp : a.getName().compareToIgnoreCase(b.getName());
+            new Comparator<Item>() {
+                @Override
+                public int compare(Item a, Item b) {
+                    int cmp = Integer.compare(typeRank(a), typeRank(b)); // Level 1: Item Type rank
+                    if (cmp != 0) return cmp;
+                    int rCmp = Integer.compare(rarityRank(b.getRarity()), rarityRank(a.getRarity())); // Level 2: Rarity descending
+                    return (rCmp != 0) ? rCmp : a.getName().compareToIgnoreCase(b.getName());
+                }
             },
             "Item Type (Weapon -> Armor -> Accessory)", "Rarity Tier (Descending)"),
     RARITY("Rarity (Legendary -> Common)",
-            (a, b) -> {
-                int cmp = Integer.compare(rarityRank(b.getRarity()), rarityRank(a.getRarity())); // Level 1: Rarity descending
-                return (cmp != 0) ? cmp : a.getName().compareToIgnoreCase(b.getName()); // Level 2: Name A-Z
+            new Comparator<Item>() {
+                @Override
+                public int compare(Item a, Item b) {
+                    int cmp = Integer.compare(rarityRank(b.getRarity()), rarityRank(a.getRarity())); // Level 1: Rarity descending
+                    return (cmp != 0) ? cmp : a.getName().compareToIgnoreCase(b.getName()); // Level 2: Name A-Z
+                }
             },
             "Rarity Tier (Descending)", "Item Name (A → Z)"),
     NAME("Name (A -> Z)",
-            (a, b) -> {
-                int cmp = a.getName().compareToIgnoreCase(b.getName()); // Level 1: Name A-Z
-                return (cmp != 0) ? cmp : Integer.compare(rarityRank(b.getRarity()), rarityRank(a.getRarity())); // Level 2: Rarity descending
+            new Comparator<Item>() {
+                @Override
+                public int compare(Item a, Item b) {
+                    int cmp = a.getName().compareToIgnoreCase(b.getName()); // Level 1: Name A-Z
+                    return (cmp != 0) ? cmp : Integer.compare(rarityRank(b.getRarity()), rarityRank(a.getRarity())); // Level 2: Rarity descending
+                }
             },
             "Item Name (A → Z)", "Rarity Tier (Descending)"),
     QUANTITY("Quantity (Highest First)",
-            (a, b) -> {
-                int cmp = Integer.compare(b.getQuantity(), a.getQuantity()); // Level 1: Quantity descending
-                return (cmp != 0) ? cmp : a.getName().compareToIgnoreCase(b.getName()); // Level 2: Name A-Z
+            new Comparator<Item>() {
+                @Override
+                public int compare(Item a, Item b) {
+                    int cmp = Integer.compare(b.getQuantity(), a.getQuantity()); // Level 1: Quantity descending
+                    return (cmp != 0) ? cmp : a.getName().compareToIgnoreCase(b.getName()); // Level 2: Name A-Z
+                }
             },
             "Quantity Owned (Descending)", "Item Name (A → Z)"),
     STAT("Primary Stat Bonus (Highest First)",
-            (a, b) -> {
-                int cmp = Integer.compare(primaryStatValue(b), primaryStatValue(a)); // Level 1: Stat value descending
-                return (cmp != 0) ? cmp : Integer.compare(rarityRank(b.getRarity()), rarityRank(a.getRarity())); // Level 2: Rarity descending
+            new Comparator<Item>() {
+                @Override
+                public int compare(Item a, Item b) {
+                    int cmp = Integer.compare(primaryStatValue(b), primaryStatValue(a)); // Level 1: Stat value descending
+                    return (cmp != 0) ? cmp : Integer.compare(rarityRank(b.getRarity()), rarityRank(a.getRarity())); // Level 2: Rarity descending
+                }
             },
             "Primary Stat Bonus (Descending)", "Rarity Tier (Descending)");
 
@@ -92,21 +106,25 @@ public enum InventorySort {
     }
 
     public static int typeRank(Item item) {
-        if (item instanceof Weapon) return 1;
-        if (item instanceof Armor) return 2;
-        if (item instanceof Accessory) return 3;
-        if (item instanceof Consumable) return 4;
+        if (item == null) return 5;
+        String category = item.getItemCategory();
+        if ("WEAPON".equals(category)) return 1;
+        if ("ARMOR".equals(category)) return 2;
+        if ("ACCESSORY".equals(category)) return 3;
+        if ("CONSUMABLE".equals(category)) return 4;
         return 5;
     }
 
     public static int primaryStatValue(Item item) {
-        if (item instanceof Weapon) {
+        if (item == null) return 0;
+        String category = item.getItemCategory();
+        if ("WEAPON".equals(category)) {
             Weapon w = (Weapon) item;
             return w.getAttack() * 2 + w.getCritChance();
-        } else if (item instanceof Armor) {
+        } else if ("ARMOR".equals(category)) {
             Armor a = (Armor) item;
             return a.getDefense() + a.getHealthBonus() / 5 + a.getHealthPercentBonus() * 10;
-        } else if (item instanceof Accessory) {
+        } else if ("ACCESSORY".equals(category)) {
             Accessory acc = (Accessory) item;
             return acc.getStatBonus();
         }
@@ -184,13 +202,7 @@ public enum InventorySort {
 
         String cat = typeCategory.trim().toLowerCase();
         for (Item item : items) {
-            if (cat.equals("weapon") && item instanceof Weapon) {
-                filtered.add(item);
-            } else if (cat.equals("armor") && item instanceof Armor) {
-                filtered.add(item);
-            } else if (cat.equals("accessory") && item instanceof Accessory) {
-                filtered.add(item);
-            } else if (cat.equals("consumable") && item instanceof Consumable) {
+            if (cat.equalsIgnoreCase(item.getItemCategory())) {
                 filtered.add(item);
             } else if (item.getType().toLowerCase().contains(cat)) {
                 filtered.add(item);

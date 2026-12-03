@@ -169,6 +169,11 @@ public abstract class Item {
         return "ITEM"; // default — subclasses override this
     }
 
+    /** Returns true if this item is a consumable. */
+    public boolean isConsumable() {
+        return false;
+    }
+
     // -------------------------------------------------------------------------
     // Abstract method – every subclass must provide its own summary format
     // -------------------------------------------------------------------------

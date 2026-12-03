@@ -151,20 +151,21 @@ public class ItemDataManager {
     public Item createNewItemInstance(String id) {
         Item template = getItemById(id);
         if (template == null) return null;
-        if (template instanceof Weapon) {
+        String category = template.getItemCategory();
+        if ("WEAPON".equals(category)) {
             Weapon w = (Weapon) template;
             return new Weapon(w.getId(), w.getName(), w.getRarity(), w.getType(),
                     w.getAttack(), w.getCritChance(), w.getEquippableClassesDisplay(), w.getDescription());
-        } else if (template instanceof Armor) {
+        } else if ("ARMOR".equals(category)) {
             Armor a = (Armor) template;
             return new Armor(a.getId(), a.getName(), a.getRarity(), a.getType(),
                     a.getSetName(), a.getDefense(), a.getHealthBonus(), a.getHealthPercentBonus(),
                     a.getEquippableClassesDisplay(), a.getDescription());
-        } else if (template instanceof Accessory) {
+        } else if ("ACCESSORY".equals(category)) {
             Accessory ac = (Accessory) template;
             return new Accessory(ac.getId(), ac.getName(), ac.getRarity(), ac.getType(),
                     ac.getStatBonus(), ac.getBonusType(), ac.getEquippableClassesDisplay(), ac.getDescription());
-        } else if (template instanceof Consumable) {
+        } else if ("CONSUMABLE".equals(category)) {
             // Consumables are created fresh -- no extra fields beyond what Item holds
             Consumable c = (Consumable) template;
             return new Consumable(c.getId(), c.getName(), c.getRarity(),

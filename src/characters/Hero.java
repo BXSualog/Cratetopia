@@ -268,13 +268,14 @@ public class Hero {
     public Item equip(Item item) {
         if (!canEquip(item)) return null; // class restriction check first
 
-        if (item instanceof Weapon) {
+        String category = item.getItemCategory();
+        if ("WEAPON".equals(category)) {
             // --- Weapon slot ---
             Item old = equippedWeapon;        // save current weapon (may be null)
             equippedWeapon = (Weapon) item;   // put new weapon in
             return old;                       // return old so inventory can get it back
 
-        } else if (item instanceof Armor) {
+        } else if ("ARMOR".equals(category)) {
             // --- One of the 3 armor slots ---
             Armor armor     = (Armor) item;
             int   slotIndex = armorSlotFor(armor); // find which slot this armor type goes to
@@ -283,7 +284,7 @@ public class Hero {
             equippedArmors[slotIndex] = armor;      // put new armor in
             return old;
 
-        } else if (item instanceof Accessory) {
+        } else if ("ACCESSORY".equals(category)) {
             // --- Accessory slot ---
             Item old = equippedAccessory;
             equippedAccessory = (Accessory) item;

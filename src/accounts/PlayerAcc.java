@@ -336,7 +336,7 @@ public class PlayerAcc extends Account {
         if (consumableId == null) return 0;
         int count = 0;
         for (Item item : inventory) {
-            if (item instanceof Consumable
+            if (item.isConsumable()
                     && item.getId().equalsIgnoreCase(consumableId)) {
                 count++;
             }

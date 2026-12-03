@@ -333,7 +333,12 @@ public class CharacterGachaManager {
 
         // DSA: TreeMap (descending) — groups heroes by star level; firstKey() gives the top tier.
         private final TreeMap<Integer, LinkedList<Hero>> highestRankPulls =
-                new TreeMap<>((a, b) -> Integer.compare(b, a));
+                new TreeMap<>(new java.util.Comparator<Integer>() {
+                    @Override
+                    public int compare(Integer a, Integer b) {
+                        return Integer.compare(b, a);
+                    }
+                });
 
         // Tracks heroes that were duplicates (converted to shards instead)
         private final LinkedList<DuplicateHeroEntry> duplicateHeroes = new LinkedList<>();

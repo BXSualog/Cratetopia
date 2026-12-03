@@ -91,7 +91,8 @@ public class Accessory extends Item implements Equipable {
 
     @Override
     public String getSummary() {
-        return String.format("  +%-4d %-11s | Classes: %-16s | %s",
-                statBonus, bonusType.toUpperCase(), getEquippableClassesDisplay(), getDescription());
+        return "  +" + statBonus + " " + bonusType.toUpperCase()
+                + " | Classes: " + getEquippableClassesDisplay()
+                + " | " + getDescription();
     }
 }

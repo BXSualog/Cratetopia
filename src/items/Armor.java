@@ -129,8 +129,10 @@ public class Armor extends Item implements Equipable {
     @Override
     public String getSummary() {
         String setTag = hasSetName() ? "[Set: " + setName + "] " : "";
-        return String.format("  %sDEF: %-4d | HP+: %-4d | HP%%+: %-3d%% | Classes: %-16s | %s",
-                setTag, defense, healthBonus, healthPercentBonus,
-                getEquippableClassesDisplay(), getDescription());
+        return "  " + setTag + "DEF: " + defense
+                + " | HP+: " + healthBonus
+                + " | HP%+: " + healthPercentBonus + "%"
+                + " | Classes: " + getEquippableClassesDisplay()
+                + " | " + getDescription();
     }
 }

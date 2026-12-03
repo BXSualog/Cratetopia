@@ -313,7 +313,7 @@ public class Achievement {
 
     public String getRewardsDisplay() {
         StringBuilder sb = new StringBuilder();
-        if (rewardCoins > 0) sb.append(String.format("%,d Coins", rewardCoins));
+        if (rewardCoins > 0) sb.append(rewardCoins).append(" Coins");
         if (rewardShards > 0) {
             if (sb.length() > 0) sb.append(" + ");
             sb.append(rewardShards).append(" Shard").append(rewardShards > 1 ? "s" : "");
