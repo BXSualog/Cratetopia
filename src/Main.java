@@ -2436,7 +2436,7 @@ public class Main {
                 HeroSort chosenSort = selectHeroSortOrder(currentSort);
                 if (chosenSort != currentSort) {
                     // CC 204 Rubric Requirement: Show data before and after sorting
-                    LinkedList<Hero> beforeSort = HeroSort.filter(rawRoster, filterClass, filterStars, filterElement);
+                    LinkedList<Hero> beforeSort = new LinkedList<>(displayList);
                     LinkedList<Hero> afterSort = HeroSort.sort(beforeSort, chosenSort);
 
                     System.out.println("\n--------------------------------------------------");
