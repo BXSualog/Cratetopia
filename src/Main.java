@@ -2977,7 +2977,7 @@ public class Main {
 
     private static InventorySort selectInventorySortStrategy(InventorySort current) {
         System.out.println("\n--- [SORT INVENTORY] ---");
-        InventorySort[] values = InventorySort.values();
+        InventorySort[] values = { InventorySort.RECENT, InventorySort.TYPE, InventorySort.RARITY, InventorySort.NAME };
         for (int i = 0; i < values.length; i++) {
             String marker = (values[i] == current) ? " [ACTIVE]" : "";
             String label;
@@ -2993,12 +2993,6 @@ public class Main {
                     break;
                 case NAME:
                     label = "Name";
-                    break;
-                case QUANTITY:
-                    label = "Quantity";
-                    break;
-                case STAT:
-                    label = "Stat Bonus";
                     break;
                 default:
                     label = values[i].getDisplayName();
